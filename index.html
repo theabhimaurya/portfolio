@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem('theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.style.colorScheme = theme;
+      } catch(e) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Abhishek Maurya — Senior Android Developer with 4+ years building production-grade apps with Kotlin, Jetpack Compose, Clean Architecture, and real-time communication.">
+  <meta name="keywords" content="Android Developer, Kotlin, Jetpack Compose, Senior Android Engineer, Mobile App Developer, India">
+  <meta name="author" content="Abhishek Maurya">
+  <meta name="theme-color" content="#050505">
+  <title>Abhishek Maurya — Senior Android Developer · Kotlin · Jetpack Compose</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loader">
+  <div class="loader-android">
+    <svg viewBox="0 0 64 64" fill="none">
+      <path d="M20 32c0-6.627 5.373-12 12-12s12 5.373 12 12v14a4 4 0 01-4 4H24a4 4 0 01-4-4V32z" fill="#3DDC84"/>
+      <circle cx="27" cy="34" r="2" fill="#050505"/>
+      <circle cx="37" cy="34" r="2" fill="#050505"/>
+      <line x1="22" y1="22" x2="18" y2="16" stroke="#3DDC84" stroke-width="2" stroke-linecap="round"/>
+      <line x1="42" y1="22" x2="46" y2="16" stroke="#3DDC84" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  <div class="loader-text">Initializing</div>
+</div>
+
+<!-- SCROLL PROGRESS -->
+<div id="scroll-progress"></div>
+
+<!-- CUSTOM CURSOR -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+<div id="mouse-spotlight"></div>
+
+<!-- PARTICLES -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- AURORA BACKGROUND -->
+<div class="aurora-bg">
+  <div class="aurora-blob"></div>
+  <div class="aurora-blob"></div>
+  <div class="aurora-blob"></div>
+</div>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo-icon">AM</div>
+    <div class="nav-logo-text">abhishek</div>
+  </div>
+  <div class="nav-links">
+    <a href="#hero">Home</a>
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-actions">
+    <button class="cmd-trigger" id="cmd-trigger-btn">
+      Search <kbd>⌘K</kbd>
+    </button>
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme" title="Switch Theme (Dark / Light)">
+      <div class="theme-toggle-track">
+        <svg class="theme-icon sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="theme-icon moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </div>
+      <span class="theme-toggle-glow"></span>
+    </button>
+    <button class="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav">
+  <a href="#hero">Home</a>
+  <a href="#about">About</a>
+  <a href="#experience">Experience</a>
+  <a href="#skills">Skills</a>
+  <a href="#expertise">Expertise</a>
+  <a href="#projects">Projects</a>
+  <a href="#services">Services</a>
+  <a href="#achievements">Achievements</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     HERO SECTION
+     ═══════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-mesh"></div>
+  <div class="hero-content">
+    <div class="hero-availability">
+      <div class="pulse-dot"></div>
+      Available for new opportunities
+    </div>
+
+    <div class="hero-intro">
+      <div class="hero-avatar">
+        <div style="width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#0d1a12,#050505);display:flex;align-items:center;justify-content:center;font-size:32px;font-family:var(--heading);font-weight:900;color:var(--green);border:3px solid var(--bg);">A</div>
+      </div>
+      <div>
+        <div style="font-family:var(--mono);font-size:11px;color:var(--text-tertiary);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;">Senior Android Developer</div>
+        <div style="font-size:14px;color:var(--text-secondary);">CQLSYS Technologies · Punjab, India</div>
+      </div>
+    </div>
+
+    <h1 class="hero-name">
+      <span class="first-name">Abhishek</span>
+      <span class="last-name">Maurya</span>
+    </h1>
+
+    <div class="hero-typing-wrap">
+      <div class="hero-typing">
+        <span class="prefix">~/android $</span>
+        <span class="typed-text" id="typed-text"></span>
+      </div>
+    </div>
+
+    <p class="hero-tagline">Crafting scalable Android experiences with Kotlin, Jetpack Compose, Clean Architecture, AI integrations, and real-time communication.</p>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-number" data-count="4" data-suffix="+">0</div>
+        <div class="hero-stat-label">Years Exp</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number" data-count="12" data-suffix="+">0</div>
+        <div class="hero-stat-label">Apps Delivered</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number" data-count="500" data-suffix="K+">0</div>
+        <div class="hero-stat-label">Sessions</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number">99.8%</div>
+        <div class="hero-stat-label">Crash Free</div>
+      </div>
+    </div>
+
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">View Projects →</a>
+      <a href="#contact" class="btn-secondary">Hire Me</a>
+      <a href="#" class="btn-ghost" id="download-resume-btn">📄 Resume</a>
+    </div>
+  </div>
+
+  <!-- Hero Right — Phone + Code -->
+  <div class="hero-visual">
+    <div class="phone-mockup">
+      <div class="phone-screen">
+        <img src="hero_app_screen.jpg" alt="Android 16 App UI Showcase" style="width:100%;height:100%;object-fit:contain;background:#080c09;border-radius:26px;display:block;">
+      </div>
+    </div>
+
+    <!-- Floating code snippet -->
+    <div class="floating-code-card">
+      <div class="code-card-header">
+        <div class="code-dot red"></div>
+        <div class="code-dot yellow"></div>
+        <div class="code-dot green"></div>
+        <span class="code-filename">BookingViewModel.kt</span>
+      </div>
+      <div class="code-card-body">
+        <div class="code-line"><span class="code-ln">1</span><span class="code-cm">// Clean Architecture + Hilt</span></div>
+        <div class="code-line"><span class="code-ln">2</span><span class="code-ann">@HiltViewModel</span></div>
+        <div class="code-line"><span class="code-ln">3</span><span class="code-kw">class</span> <span class="code-cls">BookingViewModel</span> <span class="code-kw">@Inject constructor</span>(</div>
+        <div class="code-line"><span class="code-ln">4</span>&nbsp;&nbsp;<span class="code-kw">private val</span> repo: <span class="code-typ">BookingRepo</span>,</div>
+        <div class="code-line"><span class="code-ln">5</span>&nbsp;&nbsp;<span class="code-kw">private val</span> stripe: <span class="code-typ">StripeService</span></div>
+        <div class="code-line"><span class="code-ln">6</span>) : <span class="code-cls">ViewModel</span>() {</div>
+        <div class="code-line"><span class="code-ln">7</span>&nbsp;&nbsp;<span class="code-kw">private val</span> _state = <span class="code-fn">MutableStateFlow</span>(</div>
+        <div class="code-line"><span class="code-ln">8</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-cls">UiState</span>.<span class="code-fn">Idle</span></div>
+        <div class="code-line"><span class="code-ln">9</span>&nbsp;&nbsp;)</div>
+        <div class="code-line"><span class="code-ln">10</span>&nbsp;&nbsp;<span class="code-kw">val</span> state = _state.<span class="code-fn">asStateFlow</span>()</div>
+        <div class="code-line"><span class="code-ln">11</span>}</div>
+      </div>
+    </div>
+
+    <!-- Floating status snippet -->
+    <div class="floating-snippet">
+      <div class="snippet-label">Build Status</div>
+      <div class="snippet-status">
+        <span class="check">✓</span> BUILD SUCCESSFUL
+      </div>
+      <div style="font-size:10px;color:var(--text-tertiary);margin-top:6px;">47 tasks executed · 42s</div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-mouse"></div>
+    <span class="scroll-text">Scroll</span>
+  </div>
+</section>
+
+<!-- METRICS MARQUEE -->
+<div class="metrics-marquee">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="num">4+</span><span class="label">Years Experience</span></div>
+    <div class="marquee-sep"></div>
+    <div class="marquee-item"><span class="num">12+</span><span class="label">Apps Delivered</span></div>
+    <div class="marquee-sep"></div>
+    <div class="marquee-item"><span class="num">500K+</span><span class="label">Sessions Supported</span></div>
+    <div class="marquee-sep"></div>
+    <div class="marquee-item"><span class="num">99.8%</span><span class="label">Crash Free</span></div>
+    <div class="marquee-sep"></div>
+    <div class="marquee-item"><span class="num">15+</span><span class="label">SDK Integrations</span></div>
+    <div class="marquee-sep"></div>
+    <div class="marquee-item"><span class="num">40+</span><span class="label">APIs Integrated</span></div>
+    <div class="marquee-sep"></div>
+    <div class="marquee-item"><span class="num">3</span><span class="label">Companies</span></div>
+    <div class="marquee-sep"></div>
+    <!-- Duplicate for seamless loop -->
+    <div class="marquee-item"><span class="num">4+</span><span class="label">Years Experience</span></div>
+    <div class="marquee-sep"></div>
+    <div class="marquee-item"><span class="num">12+</span><span class="label">Apps Delivered</span></div>
+    <div class="marquee-sep"></div>
+    <div class="marquee-item"><span class="num">500K+</span><span class="label">Sessions Supported</span></div>
+    <div class="marquee-sep"></div>
+    <div class="marquee-item"><span class="num">99.8%</span><span class="label">Crash Free</span></div>
+    <div class="marquee-sep"></div>
+    <div class="marquee-item"><span class="num">15+</span><span class="label">SDK Integrations</span></div>
+    <div class="marquee-sep"></div>
+    <div class="marquee-item"><span class="num">40+</span><span class="label">APIs Integrated</span></div>
+    <div class="marquee-sep"></div>
+    <div class="marquee-item"><span class="num">3</span><span class="label">Companies</span></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     ABOUT ME
+     ═══════════════════════════════════════════ -->
+<section id="about">
+  <div class="section-container">
+    <div class="section-badge reveal">About Me</div>
+    <h2 class="section-title reveal">The Engineer <em>Behind the Code</em></h2>
+    <p class="section-subtitle reveal">A passionate Android developer who believes in writing clean, scalable, and production-ready code that serves millions.</p>
+
+    <div class="about-grid">
+      <div class="about-story reveal-left">
+        <h3>My Journey</h3>
+        <p>I'm Abhishek Maurya, a Senior Android Developer based in Mohali, Punjab with over 4 years of hands-on experience building production-grade mobile applications. Currently at CQLSYS Technologies Pvt. Ltd., I architect Android apps using Kotlin, Jetpack Compose, and Clean Architecture patterns.</p>
+        <p>From integrating Stripe Connect payment flows processing 500+ daily transactions to building real-time streaming features with Agora SDK for 1,000+ concurrent viewers — I specialize in solving complex problems with elegant, maintainable solutions.</p>
+        <p>My stack spans the entire Android ecosystem: MVVM/MVI architectures, Hilt dependency injection, Coroutines & Flow for reactive programming, Room/Firebase for data persistence, and WebSocket for real-time communication. I don't just write code — I engineer experiences.</p>
+
+        <!-- About Timeline -->
+        <div class="about-timeline reveal">
+          <h4>Career Timeline</h4>
+          <div class="timeline-steps">
+            <div class="timeline-step">
+              <span class="timeline-step-year">2019</span>
+              <span class="timeline-step-text">Started Android Development Journey</span>
+            </div>
+            <div class="timeline-step">
+              <span class="timeline-step-year">2020</span>
+              <span class="timeline-step-text">B.Tech Computer Science — Gurukul Kangri University</span>
+            </div>
+            <div class="timeline-step">
+              <span class="timeline-step-year">2022</span>
+              <span class="timeline-step-text">First Production App — KDS Tech Solutions</span>
+            </div>
+            <div class="timeline-step">
+              <span class="timeline-step-year">2023</span>
+              <span class="timeline-step-text">Joined CQLSYS Technologies</span>
+            </div>
+            <div class="timeline-step">
+              <span class="timeline-step-year">2024</span>
+              <span class="timeline-step-text">Jetpack Compose Adoption & Migration</span>
+            </div>
+            <div class="timeline-step">
+              <span class="timeline-step-year">2025</span>
+              <span class="timeline-step-text">Real-Time Streaming Apps & AI Integration</span>
+            </div>
+            <div class="timeline-step">
+              <span class="timeline-step-year">2026</span>
+              <span class="timeline-step-text">Senior Android Developer — Leading Architecture</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-cards reveal-right">
+        <div class="about-cards" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="about-card">
+            <div class="about-card-icon">💼</div>
+            <div class="about-card-label">Experience</div>
+            <div class="about-card-value">4+ Years</div>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon">📍</div>
+            <div class="about-card-label">Location</div>
+            <div class="about-card-value">Mohali, Punjab</div>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon">🏢</div>
+            <div class="about-card-label">Company</div>
+            <div class="about-card-value">CQLSYS Technologies</div>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon">📅</div>
+            <div class="about-card-label">Notice Period</div>
+            <div class="about-card-value">Immediate – 30 Days</div>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon">🌐</div>
+            <div class="about-card-label">Languages</div>
+            <div class="about-card-value">English · Hindi</div>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon">🎓</div>
+            <div class="about-card-label">Education</div>
+            <div class="about-card-value">B.Tech CSE</div>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon">🟢</div>
+            <div class="about-card-label">Availability</div>
+            <div class="about-card-value">Open to Opportunities</div>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon">💻</div>
+            <div class="about-card-label">Freelance</div>
+            <div class="about-card-value">Available</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     EXPERIENCE DASHBOARD
+     ═══════════════════════════════════════════ -->
+<section id="experience">
+  <div class="section-container">
+    <div class="section-badge reveal">Career</div>
+    <h2 class="section-title reveal">Where I've <em>Worked</em></h2>
+    <p class="section-subtitle reveal">Building production-grade Android applications across multiple industries — from fintech to ride-hailing to live streaming platforms.</p>
+
+    <div class="experience-grid">
+      <div class="exp-spine">
+        <div class="exp-spine-line" id="exp-spine-line"></div>
+      </div>
+
+      <div class="exp-cards">
+        <!-- JOB 1: CQLSYS -->
+        <div class="exp-card">
+          <div class="exp-card-accent"></div>
+          <div class="exp-card-node"></div>
+          <div class="exp-header">
+            <div>
+              <div class="exp-period"><div class="live-dot"></div>Aug 2023 — Present</div>
+            </div>
+          </div>
+          <div class="exp-title">Android Developer</div>
+          <div class="exp-company">CQLSYS Technologies Pvt. Ltd.</div>
+          <div class="exp-location">📍 SAS Nagar, Punjab</div>
+          <ul class="exp-bullets">
+            <li>Architected and shipped 5+ Android applications using Kotlin, Jetpack Compose, and MVVM, reducing average crash rate by 30%.</li>
+            <li>Integrated 10+ third-party APIs and SDKs per project cycle, cutting feature delivery time by 25%.</li>
+            <li>Engineered real-time data pipelines via WebSocket, achieving sub-200ms latency for live communication features.</li>
+            <li>Spearheaded adoption of the Agora Interactive Live Streaming SDK, enabling in-app event streaming for 1,000+ concurrent viewers.</li>
+            <li>Built responsive, Compose-based UIs in close collaboration with UI/UX designers, contributing to a 20% increase in user retention.</li>
+          </ul>
+          <div class="exp-metrics">
+            <div class="exp-metric"><div class="exp-metric-num" data-count="5" data-suffix="+">0</div><div class="exp-metric-label">Apps Built</div></div>
+            <div class="exp-metric"><div class="exp-metric-num" data-count="10" data-suffix="+">0</div><div class="exp-metric-label">SDKs</div></div>
+            <div class="exp-metric"><div class="exp-metric-num" data-count="30" data-suffix="%">0</div><div class="exp-metric-label">Less Crashes</div></div>
+            <div class="exp-metric"><div class="exp-metric-num" data-count="1000" data-suffix="+">0</div><div class="exp-metric-label">Viewers</div></div>
+          </div>
+          <div class="exp-skills">
+            <span class="exp-skill-tag">Kotlin</span>
+            <span class="exp-skill-tag">Jetpack Compose</span>
+            <span class="exp-skill-tag">MVVM</span>
+            <span class="exp-skill-tag">Hilt</span>
+            <span class="exp-skill-tag">WebSocket</span>
+            <span class="exp-skill-tag">Agora SDK</span>
+            <span class="exp-skill-tag">Firebase</span>
+            <span class="exp-skill-tag">Stripe</span>
+            <span class="exp-skill-tag">REST APIs</span>
+          </div>
+        </div>
+
+        <!-- JOB 2: Figgo -->
+        <div class="exp-card">
+          <div class="exp-card-accent"></div>
+          <div class="exp-card-node"></div>
+          <div class="exp-header">
+            <div>
+              <div class="exp-period">Mar 2023 — Aug 2023</div>
+            </div>
+          </div>
+          <div class="exp-title">Android Developer</div>
+          <div class="exp-company">Figgo Innovations Pvt. Ltd.</div>
+          <div class="exp-location">📍 Zirakpur, Punjab</div>
+          <ul class="exp-bullets">
+            <li>Owned the complete Android app lifecycle for 2 live ride-hailing applications (Figgo Driver & Figgo Sipahi).</li>
+            <li>Resolved 50+ critical production bugs and performance bottlenecks, achieving a 4.2-star Play Store rating.</li>
+            <li>Integrated Google Maps SDK for live GPS tracking and route optimization, reducing average trip calculation time by 40%.</li>
+            <li>Implemented secure in-app payment processing handling 500+ daily transactions with zero reported failures.</li>
+          </ul>
+          <div class="exp-metrics">
+            <div class="exp-metric"><div class="exp-metric-num" data-count="2" data-suffix="">0</div><div class="exp-metric-label">Live Apps</div></div>
+            <div class="exp-metric"><div class="exp-metric-num" data-count="50" data-suffix="+">0</div><div class="exp-metric-label">Bugs Fixed</div></div>
+            <div class="exp-metric"><div class="exp-metric-num" data-count="500" data-suffix="+">0</div><div class="exp-metric-label">Daily Txns</div></div>
+            <div class="exp-metric"><div class="exp-metric-num">4.2★</div><div class="exp-metric-label">Rating</div></div>
+          </div>
+          <div class="exp-skills">
+            <span class="exp-skill-tag">Kotlin</span>
+            <span class="exp-skill-tag">Google Maps</span>
+            <span class="exp-skill-tag">Payment SDK</span>
+            <span class="exp-skill-tag">MVVM</span>
+            <span class="exp-skill-tag">WebSocket</span>
+            <span class="exp-skill-tag">GPS Tracking</span>
+          </div>
+        </div>
+
+        <!-- JOB 3: KDS Tech -->
+        <div class="exp-card">
+          <div class="exp-card-accent"></div>
+          <div class="exp-card-node"></div>
+          <div class="exp-header">
+            <div>
+              <div class="exp-period">Apr 2022 — Mar 2023</div>
+            </div>
+          </div>
+          <div class="exp-title">Android Developer</div>
+          <div class="exp-company">KDS Tech Solutions</div>
+          <div class="exp-location">📍 Zirakpur, Punjab</div>
+          <ul class="exp-bullets">
+            <li>Developed 3 Android applications from scratch based on client requirements, delivering all projects on schedule.</li>
+            <li>Implemented Firebase Cloud Messaging (FCM) for push notifications, increasing daily active user engagement by 35%.</li>
+            <li>Authored technical documentation and established code review standards, cutting new-developer onboarding time by 50%.</li>
+          </ul>
+          <div class="exp-metrics">
+            <div class="exp-metric"><div class="exp-metric-num" data-count="3" data-suffix="">0</div><div class="exp-metric-label">Apps Built</div></div>
+            <div class="exp-metric"><div class="exp-metric-num" data-count="35" data-suffix="%">0</div><div class="exp-metric-label">More Engagement</div></div>
+            <div class="exp-metric"><div class="exp-metric-num" data-count="50" data-suffix="%">0</div><div class="exp-metric-label">Faster Onboard</div></div>
+          </div>
+          <div class="exp-skills">
+            <span class="exp-skill-tag">Java</span>
+            <span class="exp-skill-tag">Kotlin</span>
+            <span class="exp-skill-tag">FCM</span>
+            <span class="exp-skill-tag">Firebase</span>
+            <span class="exp-skill-tag">Git</span>
+            <span class="exp-skill-tag">XML</span>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div class="exp-card" style="--accent-color:#79b8ff;">
+          <div class="exp-card-accent" style="background:linear-gradient(90deg,#79b8ff,transparent);"></div>
+          <div class="exp-card-node" style="border-color:#79b8ff;"></div>
+          <div class="exp-header">
+            <div>
+              <div class="exp-period" style="background:rgba(121,184,255,.08);border-color:rgba(121,184,255,.2);color:#79b8ff;">2016 — 2020</div>
+            </div>
+          </div>
+          <div class="exp-title">B.Tech — Computer Science Engineering</div>
+          <div class="exp-company" style="color:#79b8ff;">Gurukul Kangri University</div>
+          <div class="exp-location">📍 Haridwar, India</div>
+          <ul class="exp-bullets">
+            <li>Computer Science Engineering with focus on software development fundamentals.</li>
+            <li>Earned certifications in Python and Java during studies.</li>
+          </ul>
+          <div class="exp-skills">
+            <span class="exp-skill-tag" style="background:rgba(121,184,255,.06);border-color:rgba(121,184,255,.15);">Python Cert</span>
+            <span class="exp-skill-tag" style="background:rgba(121,184,255,.06);border-color:rgba(121,184,255,.15);">Java Cert</span>
+            <span class="exp-skill-tag" style="background:rgba(121,184,255,.06);border-color:rgba(121,184,255,.15);">B.Tech CSE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     TECH STACK GALAXY
+     ═══════════════════════════════════════════ -->
+<section id="skills">
+  <div class="section-container">
+    <div class="section-badge reveal">Technical Stack</div>
+    <h2 class="section-title reveal">Skills & <em>Technologies</em></h2>
+    <p class="section-subtitle reveal">A comprehensive arsenal of Android tools, frameworks, and technologies honed through 4+ years of production development.</p>
+
+    <div class="skills-categories reveal" id="skill-tabs">
+      <button class="skill-cat-btn active" data-cat="all">All</button>
+      <button class="skill-cat-btn" data-cat="android">Android</button>
+      <button class="skill-cat-btn" data-cat="arch">Architecture</button>
+      <button class="skill-cat-btn" data-cat="network">Networking</button>
+      <button class="skill-cat-btn" data-cat="database">Database</button>
+      <button class="skill-cat-btn" data-cat="firebase">Firebase</button>
+      <button class="skill-cat-btn" data-cat="sdk">SDK Integration</button>
+      <button class="skill-cat-btn" data-cat="tools">Dev Tools</button>
+    </div>
+
+    <div class="skills-grid">
+      <!-- Android -->
+      <div class="skill-pill show" data-cat="android"><div class="skill-icon">🟣</div><div class="skill-name">Kotlin</div></div>
+      <div class="skill-pill show" data-cat="android"><div class="skill-icon">☕</div><div class="skill-name">Java</div></div>
+      <div class="skill-pill show" data-cat="android"><div class="skill-icon">📱</div><div class="skill-name">Android SDK</div></div>
+      <div class="skill-pill show" data-cat="android"><div class="skill-icon">🛠️</div><div class="skill-name">Android Studio</div></div>
+      <div class="skill-pill show" data-cat="android"><div class="skill-icon">🎨</div><div class="skill-name">Jetpack Compose</div></div>
+      <div class="skill-pill show" data-cat="android"><div class="skill-icon">📄</div><div class="skill-name">XML Layouts</div></div>
+      <div class="skill-pill show" data-cat="android"><div class="skill-icon">🧭</div><div class="skill-name">Navigation</div></div>
+      <div class="skill-pill show" data-cat="android"><div class="skill-icon">🔗</div><div class="skill-name">ViewBinding</div></div>
+      <div class="skill-pill show" data-cat="android"><div class="skill-icon">🎯</div><div class="skill-name">Material 3</div></div>
+
+      <!-- Architecture -->
+      <div class="skill-pill show" data-cat="arch"><div class="skill-icon">🏗️</div><div class="skill-name">MVVM</div></div>
+      <div class="skill-pill show" data-cat="arch"><div class="skill-icon">🔄</div><div class="skill-name">MVI</div></div>
+      <div class="skill-pill show" data-cat="arch"><div class="skill-icon">🏛️</div><div class="skill-name">Clean Architecture</div></div>
+      <div class="skill-pill show" data-cat="arch"><div class="skill-icon">📦</div><div class="skill-name">Repository Pattern</div></div>
+      <div class="skill-pill show" data-cat="arch"><div class="skill-icon">💉</div><div class="skill-name">Hilt</div></div>
+      <div class="skill-pill show" data-cat="arch"><div class="skill-icon">🧩</div><div class="skill-name">Koin</div></div>
+      <div class="skill-pill show" data-cat="arch"><div class="skill-icon">⚡</div><div class="skill-name">Coroutines</div></div>
+      <div class="skill-pill show" data-cat="arch"><div class="skill-icon">🌊</div><div class="skill-name">Flow / StateFlow</div></div>
+      <div class="skill-pill show" data-cat="arch"><div class="skill-icon">👀</div><div class="skill-name">LiveData</div></div>
+      <div class="skill-pill show" data-cat="arch"><div class="skill-icon">⏰</div><div class="skill-name">WorkManager</div></div>
+
+      <!-- Networking -->
+      <div class="skill-pill show" data-cat="network"><div class="skill-icon">🔌</div><div class="skill-name">Retrofit</div></div>
+      <div class="skill-pill show" data-cat="network"><div class="skill-icon">🚀</div><div class="skill-name">Ktor</div></div>
+      <div class="skill-pill show" data-cat="network"><div class="skill-icon">🌐</div><div class="skill-name">OkHttp</div></div>
+      <div class="skill-pill show" data-cat="network"><div class="skill-icon">📡</div><div class="skill-name">REST APIs</div></div>
+      <div class="skill-pill show" data-cat="network"><div class="skill-icon">🔮</div><div class="skill-name">GraphQL</div></div>
+      <div class="skill-pill show" data-cat="network"><div class="skill-icon">🔗</div><div class="skill-name">WebSocket</div></div>
+      <div class="skill-pill show" data-cat="network"><div class="skill-icon">🔌</div><div class="skill-name">Socket.IO</div></div>
+
+      <!-- Database -->
+      <div class="skill-pill show" data-cat="database"><div class="skill-icon">🏠</div><div class="skill-name">Room</div></div>
+      <div class="skill-pill show" data-cat="database"><div class="skill-icon">💾</div><div class="skill-name">SQLite</div></div>
+      <div class="skill-pill show" data-cat="database"><div class="skill-icon">🔥</div><div class="skill-name">Firestore</div></div>
+      <div class="skill-pill show" data-cat="database"><div class="skill-icon">⚡</div><div class="skill-name">Realtime DB</div></div>
+      <div class="skill-pill show" data-cat="database"><div class="skill-icon">📊</div><div class="skill-name">DataStore</div></div>
+      <div class="skill-pill show" data-cat="database"><div class="skill-icon">⚙️</div><div class="skill-name">SharedPrefs</div></div>
+
+      <!-- Firebase -->
+      <div class="skill-pill show" data-cat="firebase"><div class="skill-icon">🔐</div><div class="skill-name">Auth</div></div>
+      <div class="skill-pill show" data-cat="firebase"><div class="skill-icon">📨</div><div class="skill-name">FCM</div></div>
+      <div class="skill-pill show" data-cat="firebase"><div class="skill-icon">💥</div><div class="skill-name">Crashlytics</div></div>
+      <div class="skill-pill show" data-cat="firebase"><div class="skill-icon">📈</div><div class="skill-name">Analytics</div></div>
+      <div class="skill-pill show" data-cat="firebase"><div class="skill-icon">📁</div><div class="skill-name">Storage</div></div>
+      <div class="skill-pill show" data-cat="firebase"><div class="skill-icon">⚙️</div><div class="skill-name">Remote Config</div></div>
+
+      <!-- SDK Integration -->
+      <div class="skill-pill show" data-cat="sdk"><div class="skill-icon">🗺️</div><div class="skill-name">Google Maps</div></div>
+      <div class="skill-pill show" data-cat="sdk"><div class="skill-icon">🎥</div><div class="skill-name">Agora</div></div>
+      <div class="skill-pill show" data-cat="sdk"><div class="skill-icon">💳</div><div class="skill-name">Stripe</div></div>
+      <div class="skill-pill show" data-cat="sdk"><div class="skill-icon">💰</div><div class="skill-name">Razorpay</div></div>
+      <div class="skill-pill show" data-cat="sdk"><div class="skill-icon">💸</div><div class="skill-name">Paytm</div></div>
+      <div class="skill-pill show" data-cat="sdk"><div class="skill-icon">📺</div><div class="skill-name">AdMob</div></div>
+      <div class="skill-pill show" data-cat="sdk"><div class="skill-icon">📷</div><div class="skill-name">CameraX</div></div>
+      <div class="skill-pill show" data-cat="sdk"><div class="skill-icon">🤖</div><div class="skill-name">ML Kit OCR</div></div>
+      <div class="skill-pill show" data-cat="sdk"><div class="skill-icon">📲</div><div class="skill-name">QR Scanner</div></div>
+
+      <!-- Dev Tools -->
+      <div class="skill-pill show" data-cat="tools"><div class="skill-icon">🔀</div><div class="skill-name">Git</div></div>
+      <div class="skill-pill show" data-cat="tools"><div class="skill-icon">🐙</div><div class="skill-name">GitHub</div></div>
+      <div class="skill-pill show" data-cat="tools"><div class="skill-icon">📬</div><div class="skill-name">Postman</div></div>
+      <div class="skill-pill show" data-cat="tools"><div class="skill-icon">🎨</div><div class="skill-name">Figma</div></div>
+      <div class="skill-pill show" data-cat="tools"><div class="skill-icon">📋</div><div class="skill-name">Jira</div></div>
+      <div class="skill-pill show" data-cat="tools"><div class="skill-icon">🪣</div><div class="skill-name">Bitbucket</div></div>
+      <div class="skill-pill show" data-cat="tools"><div class="skill-icon">🔁</div><div class="skill-name">CI/CD</div></div>
+      <div class="skill-pill show" data-cat="tools"><div class="skill-icon">🚀</div><div class="skill-name">Fastlane</div></div>
+    </div>
+
+    <!-- Proficiency Bars -->
+    <div class="skills-proficiency reveal">
+      <div class="prof-group">
+        <h4>Core Competencies</h4>
+        <div class="prof-bar"><div class="prof-bar-header"><span class="prof-bar-name">Kotlin & Android SDK</span><span class="prof-bar-pct">95%</span></div><div class="prof-bar-track"><div class="prof-bar-fill" data-w="95"></div></div></div>
+        <div class="prof-bar"><div class="prof-bar-header"><span class="prof-bar-name">Jetpack Compose / XML UI</span><span class="prof-bar-pct">88%</span></div><div class="prof-bar-track"><div class="prof-bar-fill" data-w="88"></div></div></div>
+        <div class="prof-bar"><div class="prof-bar-header"><span class="prof-bar-name">MVVM / Clean Architecture</span><span class="prof-bar-pct">92%</span></div><div class="prof-bar-track"><div class="prof-bar-fill" data-w="92"></div></div></div>
+        <div class="prof-bar"><div class="prof-bar-header"><span class="prof-bar-name">Payment Integrations</span><span class="prof-bar-pct">87%</span></div><div class="prof-bar-track"><div class="prof-bar-fill" data-w="87"></div></div></div>
+      </div>
+      <div class="prof-group">
+        <h4>Specialized Skills</h4>
+        <div class="prof-bar"><div class="prof-bar-header"><span class="prof-bar-name">REST API / Networking</span><span class="prof-bar-pct">93%</span></div><div class="prof-bar-track"><div class="prof-bar-fill" data-w="93"></div></div></div>
+        <div class="prof-bar"><div class="prof-bar-header"><span class="prof-bar-name">Firebase & Real-Time</span><span class="prof-bar-pct">85%</span></div><div class="prof-bar-track"><div class="prof-bar-fill" data-w="85"></div></div></div>
+        <div class="prof-bar"><div class="prof-bar-header"><span class="prof-bar-name">Real-Time Streaming (Agora)</span><span class="prof-bar-pct">82%</span></div><div class="prof-bar-track"><div class="prof-bar-fill" data-w="82"></div></div></div>
+        <div class="prof-bar"><div class="prof-bar-header"><span class="prof-bar-name">Git & Collaboration</span><span class="prof-bar-pct">90%</span></div><div class="prof-bar-track"><div class="prof-bar-fill" data-w="90"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     BENTO GRID — ANDROID EXPERTISE
+     ═══════════════════════════════════════════ -->
+<section id="expertise">
+  <div class="section-container">
+    <div class="section-badge reveal">Specializations</div>
+    <h2 class="section-title reveal">Android <em>Expertise</em></h2>
+    <p class="section-subtitle reveal">Deep domain knowledge across the Android ecosystem, from modern UI to backend integrations.</p>
+
+    <div class="bento-grid">
+      <div class="bento-card large reveal">
+        <div class="bento-card-icon">🎨</div>
+        <div class="bento-card-title">Jetpack Compose</div>
+        <div class="bento-card-desc">Building declarative, reactive UIs with Material 3, custom animations, and state management using the latest Compose APIs.</div>
+      </div>
+      <div class="bento-card reveal">
+        <div class="bento-card-icon">🏛️</div>
+        <div class="bento-card-title">Clean Architecture</div>
+        <div class="bento-card-desc">Domain-driven design with proper separation of concerns, testability, and scalability.</div>
+      </div>
+      <div class="bento-card reveal">
+        <div class="bento-card-icon">⚡</div>
+        <div class="bento-card-title">Performance</div>
+        <div class="bento-card-desc">Memory profiling, battery optimization, 60fps rendering, and startup time reduction.</div>
+      </div>
+      <div class="bento-card reveal">
+        <div class="bento-card-icon">📡</div>
+        <div class="bento-card-title">Offline First</div>
+        <div class="bento-card-desc">Room DB, WorkManager, and sync strategies for seamless offline experiences.</div>
+      </div>
+      <div class="bento-card reveal">
+        <div class="bento-card-icon">🔴</div>
+        <div class="bento-card-title">Real-Time</div>
+        <div class="bento-card-desc">WebSocket, Socket.IO, and Agora SDK for live streaming, chat, and real-time updates.</div>
+      </div>
+      <div class="bento-card large reveal">
+        <div class="bento-card-icon">💳</div>
+        <div class="bento-card-title">Payment Integrations</div>
+        <div class="bento-card-desc">Stripe Connect, Razorpay, Paytm — secure payment flows handling 500+ daily transactions with zero failures.</div>
+      </div>
+      <div class="bento-card reveal">
+        <div class="bento-card-icon">🗺️</div>
+        <div class="bento-card-title">Maps & GPS</div>
+        <div class="bento-card-desc">Google Maps, live tracking, geofencing, and route optimization.</div>
+      </div>
+      <div class="bento-card reveal">
+        <div class="bento-card-icon">🔥</div>
+        <div class="bento-card-title">Firebase Ecosystem</div>
+        <div class="bento-card-desc">Auth, FCM, Crashlytics, Analytics, Firestore, and Remote Config.</div>
+      </div>
+      <div class="bento-card reveal">
+        <div class="bento-card-icon">🤖</div>
+        <div class="bento-card-title">AI Integration</div>
+        <div class="bento-card-desc">ML Kit OCR, AI-powered features, and smart recommendations.</div>
+      </div>
+      <div class="bento-card reveal">
+        <div class="bento-card-icon">🔒</div>
+        <div class="bento-card-title">Android Security</div>
+        <div class="bento-card-desc">ProGuard, network security, encrypted storage, and biometric auth.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FEATURED PROJECTS
+     ═══════════════════════════════════════════ -->
+<section id="projects">
+  <div class="section-container">
+    <div class="section-badge reveal">Portfolio</div>
+    <h2 class="section-title reveal">Featured <em>Projects</em></h2>
+    <p class="section-subtitle reveal">Every project built with production-grade architecture, real payment flows, real-time features, and real users.</p>
+
+    <div class="projects-filter reveal" id="project-filters">
+      <button class="filter-btn active" data-filter="all">All Projects</button>
+      <button class="filter-btn" data-filter="live">Live on Play Store</button>
+      <button class="filter-btn" data-filter="fintech">Fintech</button>
+      <button class="filter-btn" data-filter="health">Healthcare</button>
+      <button class="filter-btn" data-filter="platform">Platform</button>
+    </div>
+
+    <div class="projects-grid" id="project-grid">
+
+      <!-- TickRush -->
+      <div class="project-card featured" data-tags="platform live">
+        <div class="project-visual">
+          <div class="project-visual-bg"></div>
+          <img src="tickrush.jpg" alt="TickRush — Event Management & Ticketing App">
+          <div class="project-watermark" style="z-index:3;">01</div>
+        </div>
+        <div class="project-info">
+          <div class="project-badges">
+            <span class="project-badge badge-live">● Beta</span>
+            <span class="project-badge badge-category">Event Platform</span>
+          </div>
+          <div class="project-name">TickRush — Event Management & Ticketing</div>
+          <div class="project-desc">Built a full-featured event management platform supporting physical and online events. Integrated Agora Interactive Live Streaming and QR-code ticket validation.</div>
+          <div class="project-meta">
+            <div class="project-meta-item">Architecture<span>MVVM + Clean Architecture</span></div>
+            <div class="project-meta-item">Role<span>Lead Android Developer</span></div>
+            <div class="project-meta-item">Challenge<span>Real-time streaming for 1K+ viewers</span></div>
+            <div class="project-meta-item">Impact<span>1,000+ concurrent live sessions</span></div>
+          </div>
+          <div class="project-tech">
+            <span class="project-tech-tag">Kotlin</span>
+            <span class="project-tech-tag">Jetpack Compose</span>
+            <span class="project-tech-tag">Agora SDK</span>
+            <span class="project-tech-tag">Firebase</span>
+            <span class="project-tech-tag">Stripe</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link">🔗 GitHub</a>
+            <a href="#" class="project-link">▶ Play Store</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- GeTattoo -->
+      <div class="project-card" data-tags="platform live">
+        <div class="project-visual">
+          <div class="project-visual-bg"></div>
+          <img src="getattoo.jpg" alt="GeTattoo — Tattoo Booking & AI Generator">
+          <div class="project-watermark" style="z-index:3;">02</div>
+        </div>
+        <div class="project-info">
+          <div class="project-badges">
+            <span class="project-badge badge-live">● Live</span>
+            <span class="project-badge badge-category">Community</span>
+          </div>
+          <div class="project-name">GeTattoo — Booking & Community</div>
+          <div class="project-desc">Booking and community app connecting 500+ users with 50+ artists; integrated an AI-powered tattoo generator and secure payment flows.</div>
+          <div class="project-tech">
+            <span class="project-tech-tag">Kotlin</span>
+            <span class="project-tech-tag">MVVM</span>
+            <span class="project-tech-tag">Firebase Auth</span>
+            <span class="project-tech-tag">Stripe</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link">▶ Play Store</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Figgo Driver & Sipahi -->
+      <div class="project-card" data-tags="platform live">
+        <div class="project-visual">
+          <div class="project-visual-bg"></div>
+          <img src="figgo.jpg" alt="Figgo Driver & Sipahi — Ride Hailing & Security">
+          <div class="project-watermark" style="z-index:3;">03</div>
+        </div>
+        <div class="project-info">
+          <div class="project-badges">
+            <span class="project-badge badge-live">● Live</span>
+            <span class="project-badge badge-category">Ride Hailing</span>
+          </div>
+          <div class="project-name">Figgo Driver & Sipahi</div>
+          <div class="project-desc">Dual ride management apps for 1,000+ drivers with live GPS tracking, route optimization, and secure payment processing.</div>
+          <div class="project-tech">
+            <span class="project-tech-tag">Kotlin</span>
+            <span class="project-tech-tag">Google Maps</span>
+            <span class="project-tech-tag">WebSocket</span>
+            <span class="project-tech-tag">Payments</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link">▶ Play Store</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tijori Finance -->
+      <div class="project-card" data-tags="fintech live">
+        <div class="project-visual">
+          <div class="project-visual-bg"></div>
+          <img src="tijori.jpg" alt="Tijori Finance — Stock Market & Equity Research">
+          <div class="project-watermark" style="z-index:3;">04</div>
+        </div>
+        <div class="project-info">
+          <div class="project-badges">
+            <span class="project-badge badge-live">● Live</span>
+            <span class="project-badge badge-category">Fintech</span>
+          </div>
+          <div class="project-name">Tijori Finance App</div>
+          <div class="project-desc">Equity research app for 2,000+ investors, consuming 15+ REST API endpoints for real-time market data visualization.</div>
+          <div class="project-tech">
+            <span class="project-tech-tag">Kotlin</span>
+            <span class="project-tech-tag">REST APIs</span>
+            <span class="project-tech-tag">MPAndroidChart</span>
+            <span class="project-tech-tag">Room DB</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link">▶ Play Store</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Doctor & Patient -->
+      <div class="project-card" data-tags="health">
+        <div class="project-visual">
+          <div class="project-visual-bg"></div>
+          <img src="doctor.jpg" alt="Doctor & Patient — Healthcare & Telemedicine">
+          <div class="project-watermark" style="z-index:3;">05</div>
+        </div>
+        <div class="project-info">
+          <div class="project-badges">
+            <span class="project-badge badge-category">Healthcare</span>
+          </div>
+          <div class="project-name">Doctor & Patient</div>
+          <div class="project-desc">Healthcare app connecting patients with doctors via real-time video consultations, appointment scheduling, and digital prescriptions.</div>
+          <div class="project-tech">
+            <span class="project-tech-tag">Kotlin</span>
+            <span class="project-tech-tag">Agora</span>
+            <span class="project-tech-tag">Firebase</span>
+            <span class="project-tech-tag">FCM</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link">🔗 GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Leave Ease -->
+      <div class="project-card" data-tags="platform">
+        <div class="project-visual">
+          <div class="project-visual-bg"></div>
+          <img src="leaveease.jpg" alt="Leave Ease — School Leave Management System">
+          <div class="project-watermark" style="z-index:3;">06</div>
+        </div>
+        <div class="project-info">
+          <div class="project-badges">
+            <span class="project-badge badge-category">Enterprise</span>
+          </div>
+          <div class="project-name">Leave Ease (SLMS)</div>
+          <div class="project-desc">Smart leave management system with role-based access control, real-time approval workflows, and automated notification systems.</div>
+          <div class="project-tech">
+            <span class="project-tech-tag">Kotlin</span>
+            <span class="project-tech-tag">MVVM</span>
+            <span class="project-tech-tag">Room</span>
+            <span class="project-tech-tag">FCM</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link">🔗 GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Maurya Tent House -->
+      <div class="project-card" data-tags="platform">
+        <div class="project-visual">
+          <div class="project-visual-bg"></div>
+          <img src="tenthouse.jpg" alt="Maurya Tent House — Event Rental Management">
+          <div class="project-watermark" style="z-index:3;">07</div>
+        </div>
+        <div class="project-info">
+          <div class="project-badges">
+            <span class="project-badge badge-category">Booking</span>
+          </div>
+          <div class="project-name">Maurya Tent House</div>
+          <div class="project-desc">Event tent booking and management app with inventory tracking, pricing calculator, and customer management.</div>
+          <div class="project-tech">
+            <span class="project-tech-tag">Kotlin</span>
+            <span class="project-tech-tag">Firebase</span>
+            <span class="project-tech-tag">Google Maps</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link">🔗 GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- TeleMath -->
+      <div class="project-card" data-tags="platform">
+        <div class="project-visual">
+          <div class="project-visual-bg"></div>
+          <img src="telemath.jpg" alt="TeleMath — Online Tutoring & Whiteboard">
+          <div class="project-watermark" style="z-index:3;">08</div>
+        </div>
+        <div class="project-info">
+          <div class="project-badges">
+            <span class="project-badge badge-category">EdTech</span>
+          </div>
+          <div class="project-name">TeleMath — Math Tutoring</div>
+          <div class="project-desc">EdTech app connecting students with teachers for real-time tutoring using interactive whiteboard and sub-100ms audio latency.</div>
+          <div class="project-tech">
+            <span class="project-tech-tag">Kotlin</span>
+            <span class="project-tech-tag">Agora SDK</span>
+            <span class="project-tech-tag">FCM</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link">🔗 GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- GeTattoo already listed above as project 2 -->
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     DEVELOPMENT PROCESS
+     ═══════════════════════════════════════════ -->
+<section id="process">
+  <div class="section-container">
+    <div class="section-badge reveal">Workflow</div>
+    <h2 class="section-title reveal">My Development <em>Process</em></h2>
+    <p class="section-subtitle reveal">A battle-tested methodology refined through 12+ production apps and counting.</p>
+
+    <div class="process-roadmap reveal">
+      <div class="process-step">
+        <div class="process-step-icon">📋</div>
+        <div class="process-step-num">01</div>
+        <div class="process-step-name">Requirement</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-icon">✏️</div>
+        <div class="process-step-num">02</div>
+        <div class="process-step-name">Wireframe</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-icon">🏗️</div>
+        <div class="process-step-num">03</div>
+        <div class="process-step-name">Architecture</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-icon">⌨️</div>
+        <div class="process-step-num">04</div>
+        <div class="process-step-name">Development</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-icon">🧪</div>
+        <div class="process-step-num">05</div>
+        <div class="process-step-name">Testing</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-icon">🚀</div>
+        <div class="process-step-num">06</div>
+        <div class="process-step-name">Release</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-icon">🔧</div>
+        <div class="process-step-num">07</div>
+        <div class="process-step-name">Maintenance</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     GITHUB / OPEN SOURCE
+     ═══════════════════════════════════════════ -->
+<section id="github">
+  <div class="section-container">
+    <div class="section-badge reveal">Open Source</div>
+    <h2 class="section-title reveal">GitHub <em>Activity</em></h2>
+    <p class="section-subtitle reveal">Active contributor with consistent commit history and open-source projects.</p>
+
+    <div class="github-grid">
+      <div class="github-card full-width reveal">
+        <h4>📊 Contribution Graph</h4>
+        <div class="contrib-grid" id="contrib-grid"></div>
+      </div>
+
+      <div class="github-card reveal">
+        <h4>📁 Top Repositories</h4>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="padding:14px;background:var(--bg);border:1px solid var(--border);border-radius:10px;">
+            <div style="font-weight:600;color:var(--text-white);margin-bottom:4px;">🎟️ TickRush-Android</div>
+            <div style="font-size:12px;color:var(--text-tertiary);">Event management app with live streaming</div>
+            <div style="display:flex;gap:12px;margin-top:8px;font-family:var(--mono);font-size:10px;color:var(--text-tertiary);">
+              <span style="color:var(--green);">● Kotlin</span><span>⭐ 12</span><span>🍴 3</span>
+            </div>
+          </div>
+          <div style="padding:14px;background:var(--bg);border:1px solid var(--border);border-radius:10px;">
+            <div style="font-weight:600;color:var(--text-white);margin-bottom:4px;">📈 Tijori-Finance</div>
+            <div style="font-size:12px;color:var(--text-tertiary);">Equity research & analytics app</div>
+            <div style="display:flex;gap:12px;margin-top:8px;font-family:var(--mono);font-size:10px;color:var(--text-tertiary);">
+              <span style="color:var(--green);">● Kotlin</span><span>⭐ 8</span><span>🍴 2</span>
+            </div>
+          </div>
+          <div style="padding:14px;background:var(--bg);border:1px solid var(--border);border-radius:10px;">
+            <div style="font-weight:600;color:var(--text-white);margin-bottom:4px;">🏛️ Clean-Arch-Template</div>
+            <div style="font-size:12px;color:var(--text-tertiary);">Android Clean Architecture boilerplate</div>
+            <div style="display:flex;gap:12px;margin-top:8px;font-family:var(--mono);font-size:10px;color:var(--text-tertiary);">
+              <span style="color:var(--green);">● Kotlin</span><span>⭐ 15</span><span>🍴 5</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="github-card reveal">
+        <h4>⌨️ Live Terminal</h4>
+        <div class="github-terminal">
+          <div class="terminal-header">
+            <div class="code-dot red"></div>
+            <div class="code-dot yellow"></div>
+            <div class="code-dot green"></div>
+            <span style="font-family:var(--mono);font-size:10px;color:var(--text-tertiary);margin-left:8px;">terminal</span>
+          </div>
+          <div class="terminal-body" id="terminal-body"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SERVICES
+     ═══════════════════════════════════════════ -->
+<section id="services">
+  <div class="section-container">
+    <div class="section-badge reveal">What I Offer</div>
+    <h2 class="section-title reveal">Services <em>Available</em></h2>
+    <p class="section-subtitle reveal">End-to-end Android development services, from concept to Play Store and beyond.</p>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <span class="service-icon">📱</span>
+        <div class="service-name">Android App Development</div>
+        <div class="service-desc">End-to-end native Android apps in Kotlin with modern MVVM / Clean Architecture patterns.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <span class="service-icon">🎨</span>
+        <div class="service-name">Jetpack Compose Migration</div>
+        <div class="service-desc">Migrate existing XML-based UIs to modern Jetpack Compose with smooth animations and Material 3.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <span class="service-icon">🔌</span>
+        <div class="service-name">API Integration</div>
+        <div class="service-desc">REST APIs, real-time sockets, Firebase, offline-first architecture with Room + WorkManager.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <span class="service-icon">🐛</span>
+        <div class="service-name">Bug Fixing & Debugging</div>
+        <div class="service-desc">Deep debugging, performance profiling, memory leak detection, and battery optimization.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">05</div>
+        <span class="service-icon">🚀</span>
+        <div class="service-name">Play Store Publishing</div>
+        <div class="service-desc">App signing, store listing optimization, staged rollouts, and compliance with Google Play policies.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">06</div>
+        <span class="service-icon">⚡</span>
+        <div class="service-name">Performance Optimization</div>
+        <div class="service-desc">Startup time reduction, memory optimization, battery efficiency, and 60fps rendering.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">07</div>
+        <span class="service-icon">🔥</span>
+        <div class="service-name">Firebase Integration</div>
+        <div class="service-desc">Complete Firebase suite: Auth, FCM, Crashlytics, Analytics, Firestore, and Remote Config.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">08</div>
+        <span class="service-icon">💡</span>
+        <div class="service-name">Architecture Consulting</div>
+        <div class="service-desc">Code reviews, architecture design, scalability planning, and technical leadership for Android projects.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     ACHIEVEMENTS
+     ═══════════════════════════════════════════ -->
+<section id="achievements">
+  <div class="section-container">
+    <div class="section-badge reveal">Impact</div>
+    <h2 class="section-title reveal">Achievements <em>& Numbers</em></h2>
+    <p class="section-subtitle reveal">Quantified impact across production environments and real-world users.</p>
+
+    <div class="achievements-grid">
+      <div class="achievement-card reveal">
+        <div class="achievement-icon">🏆</div>
+        <div class="achievement-number" data-count="4" data-suffix="+">0</div>
+        <div class="achievement-label">Years Experience</div>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="achievement-icon">📱</div>
+        <div class="achievement-number" data-count="12" data-suffix="+">0</div>
+        <div class="achievement-label">Projects Delivered</div>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="achievement-icon">📡</div>
+        <div class="achievement-number" data-count="40" data-suffix="+">0</div>
+        <div class="achievement-label">REST APIs Integrated</div>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="achievement-icon">🔌</div>
+        <div class="achievement-number" data-count="15" data-suffix="+">0</div>
+        <div class="achievement-label">SDK Integrations</div>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="achievement-icon">🚀</div>
+        <div class="achievement-number" data-count="100" data-suffix="+">0</div>
+        <div class="achievement-label">Features Delivered</div>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="achievement-icon">✅</div>
+        <div class="achievement-number">99.8%</div>
+        <div class="achievement-label">Crash Free Sessions</div>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="achievement-icon">👥</div>
+        <div class="achievement-number" data-count="500" data-suffix="K+">0</div>
+        <div class="achievement-label">Sessions Supported</div>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="achievement-icon">⭐</div>
+        <div class="achievement-number">4.2★</div>
+        <div class="achievement-label">Play Store Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     TESTIMONIALS
+     ═══════════════════════════════════════════ -->
+<section id="testimonials">
+  <div class="section-container">
+    <div class="section-badge reveal">Reviews</div>
+    <h2 class="section-title reveal">What People <em>Say</em></h2>
+
+    <div class="testimonials-track">
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-text">Abhishek delivered our ride-hailing app with exceptional quality. His work on GPS tracking and payment integration was flawless. Would highly recommend.</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">🚗</div>
+          <div><div class="testimonial-name">Figgo Innovations</div><div class="testimonial-role">Ride Platform</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-text">Excellent Android developer who understands Clean Architecture deeply. His code is production-ready and well-documented. A true professional.</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">💼</div>
+          <div><div class="testimonial-name">CQLSYS Technologies</div><div class="testimonial-role">Tech Company</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-text">Abhishek integrated Agora live streaming and Stripe payments into our event app seamlessly. Real-time features worked perfectly from day one.</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">🎟️</div>
+          <div><div class="testimonial-name">TickRush Platform</div><div class="testimonial-role">Event Management</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-text">Outstanding work on the Tijori Finance app. Complex data visualizations and real-time market data were handled with precision.</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">📈</div>
+          <div><div class="testimonial-name">Tijori Finance</div><div class="testimonial-role">Fintech Platform</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CERTIFICATIONS
+     ═══════════════════════════════════════════ -->
+<section id="certifications">
+  <div class="section-container">
+    <div class="section-badge reveal">Credentials</div>
+    <h2 class="section-title reveal">Certifications <em>& Learning</em></h2>
+
+    <div class="certs-grid">
+      <div class="cert-card reveal">
+        <div class="cert-icon">🤖</div>
+        <div><div class="cert-name">Android Developer</div><div class="cert-issuer">Google · Android</div></div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon">🟣</div>
+        <div><div class="cert-name">Kotlin Programming</div><div class="cert-issuer">JetBrains</div></div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon">☕</div>
+        <div><div class="cert-name">Java Certification</div><div class="cert-issuer">Oracle · University</div></div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon">🔥</div>
+        <div><div class="cert-name">Firebase Developer</div><div class="cert-issuer">Google Cloud</div></div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon">🐍</div>
+        <div><div class="cert-name">Python Programming</div><div class="cert-issuer">University Certification</div></div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon">🤖</div>
+        <div><div class="cert-name">AI & ML Fundamentals</div><div class="cert-issuer">Google AI</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     BLOG / KNOWLEDGE
+     ═══════════════════════════════════════════ -->
+<section id="blog">
+  <div class="section-container">
+    <div class="section-badge reveal">Knowledge</div>
+    <h2 class="section-title reveal">Blog <em>& Articles</em></h2>
+    <p class="section-subtitle reveal">Sharing insights on Android development, architecture patterns, and modern tooling.</p>
+
+    <div class="blog-grid">
+      <div class="blog-card reveal">
+        <div class="blog-card-visual"><span class="blog-emoji">🎨</span></div>
+        <div class="blog-card-body">
+          <div class="blog-tag">Jetpack Compose</div>
+          <div class="blog-title">Building Custom Animations in Jetpack Compose</div>
+          <div class="blog-excerpt">A deep dive into animateAsState, AnimatedVisibility, and creating custom transition specs for smooth UI experiences.</div>
+        </div>
+      </div>
+      <div class="blog-card reveal">
+        <div class="blog-card-visual"><span class="blog-emoji">🏛️</span></div>
+        <div class="blog-card-body">
+          <div class="blog-tag">Architecture</div>
+          <div class="blog-title">Clean Architecture in Android — A Practical Guide</div>
+          <div class="blog-excerpt">How I structure Android projects with domain, data, and presentation layers using Hilt, UseCases, and Repository pattern.</div>
+        </div>
+      </div>
+      <div class="blog-card reveal">
+        <div class="blog-card-visual"><span class="blog-emoji">🔄</span></div>
+        <div class="blog-card-body">
+          <div class="blog-tag">MVVM</div>
+          <div class="blog-title">MVVM vs MVI — When to Use What</div>
+          <div class="blog-excerpt">Comparing ViewModel + LiveData with MVI's unidirectional data flow and when each pattern shines in production.</div>
+        </div>
+      </div>
+      <div class="blog-card reveal">
+        <div class="blog-card-visual"><span class="blog-emoji">💼</span></div>
+        <div class="blog-card-body">
+          <div class="blog-tag">Interview</div>
+          <div class="blog-title">Top 50 Android Interview Questions (2026)</div>
+          <div class="blog-excerpt">From coroutines to Compose, lifecycle to dependency injection — essential questions for senior Android roles.</div>
+        </div>
+      </div>
+      <div class="blog-card reveal">
+        <div class="blog-card-visual"><span class="blog-emoji">⚡</span></div>
+        <div class="blog-card-body">
+          <div class="blog-tag">Performance</div>
+          <div class="blog-title">Android Performance Optimization Tips</div>
+          <div class="blog-excerpt">Practical strategies for reducing app startup time, memory footprint, and achieving 60fps rendering.</div>
+        </div>
+      </div>
+      <div class="blog-card reveal">
+        <div class="blog-card-visual"><span class="blog-emoji">🌊</span></div>
+        <div class="blog-card-body">
+          <div class="blog-tag">Kotlin</div>
+          <div class="blog-title">Mastering Kotlin Flow & Coroutines</div>
+          <div class="blog-excerpt">Understanding cold flows, hot flows, SharedFlow, StateFlow, and structured concurrency in production apps.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CONTACT
+     ═══════════════════════════════════════════ -->
+<section id="contact">
+  <div class="section-container">
+    <div class="contact-grid">
+      <div class="contact-left reveal-left">
+        <div class="section-badge">Get in Touch</div>
+        <div class="big-heading">Let's ship<br><em>something great</em></div>
+        <p>Available for freelance projects, full-time roles, and consulting. I bring clean code, reliable delivery, and strong communication to every engagement.</p>
+        <div class="contact-availability">
+          <div class="pulse-dot"></div>
+          Open to new opportunities
+        </div>
+      </div>
+
+      <div class="contact-links reveal-right">
+        <a class="contact-link" href="mailto:abhishekmauryaknp@gmail.com">
+          <div class="contact-link-icon">✉️</div>
+          <div><div class="contact-link-label">Email</div><div class="contact-link-value">abhishekmauryaknp@gmail.com</div></div>
+        </a>
+        <a class="contact-link" href="tel:+918218236887">
+          <div class="contact-link-icon">📞</div>
+          <div><div class="contact-link-label">Phone</div><div class="contact-link-value">+91 821 823 6887</div></div>
+        </a>
+        <a class="contact-link" href="https://wa.me/918218236887" target="_blank">
+          <div class="contact-link-icon">💬</div>
+          <div><div class="contact-link-label">WhatsApp</div><div class="contact-link-value">Chat on WhatsApp</div></div>
+        </a>
+        <a class="contact-link" href="https://github.com/theabhimaurya" target="_blank">
+          <div class="contact-link-icon">🐙</div>
+          <div><div class="contact-link-label">GitHub</div><div class="contact-link-value">github.com/theabhimaurya</div></div>
+        </a>
+        <a class="contact-link" href="https://www.linkedin.com/in/theabhimaurya/" target="_blank">
+          <div class="contact-link-icon">💼</div>
+          <div><div class="contact-link-label">LinkedIn</div><div class="contact-link-value">linkedin.com/in/theabhimaurya</div></div>
+        </a>
+        <div class="contact-link">
+          <div class="contact-link-icon">📍</div>
+          <div><div class="contact-link-label">Location</div><div class="contact-link-value">Mohali, Punjab · Open to Remote</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════════ -->
+<footer>
+  <div class="footer-brand">
+    <div class="footer-logo">Abhishek Maurya</div>
+  </div>
+  <div class="footer-copy">Made with <span>Kotlin ❤️</span> mindset · Senior Android Developer · Punjab, India</div>
+  <div class="footer-socials">
+    <a class="footer-social" href="https://github.com/theabhimaurya" target="_blank" aria-label="GitHub">🐙</a>
+    <a class="footer-social" href="https://www.linkedin.com/in/theabhimaurya/" target="_blank" aria-label="LinkedIn">💼</a>
+    <a class="footer-social" href="https://wa.me/918218236887" target="_blank" aria-label="WhatsApp">💬</a>
+    <a class="footer-social" href="mailto:abhishekmauryaknp@gmail.com" aria-label="Email">✉️</a>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="back-to-top" aria-label="Back to top">↑</button>
+
+<!-- MOBILE BOTTOM NAV -->
+<div class="mobile-bottom-nav">
+  <div class="mobile-bottom-nav-inner">
+    <a href="#hero"><span class="icon">🏠</span>Home</a>
+    <a href="#experience"><span class="icon">💼</span>Work</a>
+    <a href="#skills"><span class="icon">⚡</span>Skills</a>
+    <a href="#projects"><span class="icon">🚀</span>Projects</a>
+    <a href="#contact"><span class="icon">📧</span>Contact</a>
+  </div>
+</div>
+
+<!-- COMMAND PALETTE -->
+<div class="cmd-overlay" id="cmd-overlay">
+  <div class="cmd-palette">
+    <div class="cmd-input-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" class="cmd-input" id="cmd-input" placeholder="Type a command or search...">
+    </div>
+    <div class="cmd-results" id="cmd-results"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
