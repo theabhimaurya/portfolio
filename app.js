@@ -501,44 +501,18 @@
     });
   }
 
-  // ── RESUME MODAL (Fallback until web-safe PDF is added to assets/) ──
-  // TODO: Once assets/Abhishek_Maurya_Android_Resume_AI.pdf is supplied and approved,
-  // open/download assets/Abhishek_Maurya_Android_Resume_AI.pdf directly instead of this modal.
-  const resumeModal = document.getElementById('resume-modal');
-  const resumeCloseBtn = document.getElementById('resume-modal-close');
+  // ── RESUME DOWNLOAD HELPER ──
+  const RESUME_PDF_PATH = 'assets/Abhishek_Maurya_Android_Resume.pdf';
+  function triggerResumeDownload() {
+    const a = document.createElement('a');
+    a.href = RESUME_PDF_PATH;
+    a.download = 'Abhishek_Maurya_Android_Resume.pdf';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    showToast('Downloading Abhishek_Maurya_Android_Resume.pdf');
+  }
   let lastFocusedEl = null;
-
-  function openResumeModal() {
-    if (!resumeModal) return;
-    lastFocusedEl = document.activeElement;
-    closeCmd(false);
-    resumeModal.classList.add('open');
-    resumeModal.setAttribute('aria-hidden', 'false');
-    if (resumeCloseBtn) resumeCloseBtn.focus();
-  }
-
-  function closeResumeModal() {
-    if (!resumeModal || !resumeModal.classList.contains('open')) return;
-    resumeModal.classList.remove('open');
-    resumeModal.setAttribute('aria-hidden', 'true');
-    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
-      lastFocusedEl.focus();
-    }
-  }
-
-  document.querySelectorAll('[data-open-resume]').forEach((trigger) => {
-    trigger.addEventListener('click', (e) => {
-      e.preventDefault();
-      openResumeModal();
-    });
-  });
-
-  if (resumeCloseBtn) resumeCloseBtn.addEventListener('click', closeResumeModal);
-  if (resumeModal) {
-    resumeModal.addEventListener('click', (e) => {
-      if (e.target === resumeModal) closeResumeModal();
-    });
-  }
 
   // ── COMMAND PALETTE (Ctrl+K / Cmd+K) ──
   const cmdOverlay = document.getElementById('cmd-overlay');
@@ -558,9 +532,9 @@
     { icon: '🚀', text: 'Selected Projects', hint: 'Section', action: () => scrollToSection('#projects') },
     { icon: '🛠️', text: 'Available for Freelance Projects', hint: 'Services', action: () => scrollToSection('#freelance') },
     { icon: '🐙', text: 'GitHub & Public Code', hint: 'Section', action: () => scrollToSection('#github') },
-    { icon: '📝', text: 'Upcoming Technical Notes', hint: 'Section', action: () => scrollToSection('#blog') },
+    { icon: '📝', text: 'Technical Writing & LinkedIn Posts', hint: 'Section', action: () => scrollToSection('#blog') },
     { icon: '📧', text: 'Contact Abhishek', hint: 'Section', action: () => scrollToSection('#contact') },
-    { icon: '📄', text: 'Resume Status / Request', hint: 'Modal', action: () => openResumeModal() },
+    { icon: '📄', text: 'Download Resume (PDF)', hint: 'PDF', action: () => { triggerResumeDownload(); closeCmd(); } },
     { icon: '🌓', text: 'Toggle Dark / Light Theme', hint: 'Action', action: () => { ThemeManager.toggleTheme(); closeCmd(); } },
     { icon: '🔗', text: 'GitHub Profile', hint: 'External', action: () => { window.open('https://github.com/theabhimaurya', '_blank', 'noopener,noreferrer'); closeCmd(); } },
     { icon: '💬', text: 'LinkedIn Profile', hint: 'External', action: () => { window.open('https://www.linkedin.com/in/theabhimaurya/', '_blank', 'noopener,noreferrer'); closeCmd(); } },
@@ -576,7 +550,6 @@
   function openCmd() {
     if (!cmdOverlay) return;
     lastFocusedEl = document.activeElement;
-    closeResumeModal();
     cmdOverlay.classList.add('open');
     cmdOverlay.setAttribute('aria-hidden', 'false');
     if (cmdInput) {
@@ -669,7 +642,6 @@
       }
     } else if (e.key === 'Escape') {
       closeCmd();
-      closeResumeModal();
       setMobileMenu(false);
     }
   });

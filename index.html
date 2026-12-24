@@ -195,10 +195,9 @@
       <a href="#projects" class="btn-primary magnetic-btn">View Projects <span aria-hidden="true">→</span></a>
       <a href="#contact" class="btn-secondary magnetic-btn">Hire Me</a>
       <a href="#freelance" class="btn-secondary magnetic-btn">Freelance</a>
-      <!-- TODO: Replace data-open-resume button with <a href="assets/Abhishek_Maurya_Android_Resume_AI.pdf" download class="btn-ghost magnetic-btn"> once the approved web-safe resume PDF is added under assets/. -->
-      <button type="button" class="btn-ghost magnetic-btn" id="download-resume-btn" data-open-resume>
+      <a href="assets/Abhishek_Maurya_Android_Resume.pdf" download="Abhishek_Maurya_Android_Resume.pdf" class="btn-ghost magnetic-btn" id="download-resume-btn">
         <span aria-hidden="true">📄</span> Resume
-      </button>
+      </a>
     </div>
   </div>
 
@@ -217,18 +216,18 @@
         <div class="code-dot red"></div>
         <div class="code-dot yellow"></div>
         <div class="code-dot green"></div>
-        <span class="code-filename">BookingViewModel.kt</span>
+        <span class="code-filename">BookingVM.kt</span>
         <span class="code-sample-badge">Sample Code</span>
       </div>
       <div class="code-card-body">
         <div class="code-line"><span class="code-ln">1</span><span class="code-cm">// Illustrative MVVM + StateFlow</span></div>
-        <div class="code-line"><span class="code-ln">2</span><span class="code-kw">class</span> <span class="code-cls">BookingViewModel</span>(</div>
-        <div class="code-line"><span class="code-ln">3</span>&nbsp;&nbsp;<span class="code-kw">private val</span> repo: <span class="code-typ">BookingRepository</span></div>
+        <div class="code-line"><span class="code-ln">2</span><span class="code-kw">class</span> <span class="code-cls">BookingVM</span>(</div>
+        <div class="code-line"><span class="code-ln">3</span>&nbsp;&nbsp;<span class="code-kw">private val</span> repo: <span class="code-typ">BookingRepo</span></div>
         <div class="code-line"><span class="code-ln">4</span>) : <span class="code-cls">ViewModel</span>() {</div>
-        <div class="code-line"><span class="code-ln">5</span>&nbsp;&nbsp;<span class="code-kw">private val</span> _ui = <span class="code-fn">MutableStateFlow</span>(<span class="code-cls">UiState</span>.<span class="code-fn">Idle</span>)</div>
+        <div class="code-line"><span class="code-ln">5</span>&nbsp;&nbsp;<span class="code-kw">private val</span> _ui = <span class="code-fn">MutableStateFlow</span>(<span class="code-cls">Idle</span>)</div>
         <div class="code-line"><span class="code-ln">6</span>&nbsp;&nbsp;<span class="code-kw">val</span> ui = _ui.<span class="code-fn">asStateFlow</span>()</div>
         <div class="code-line"><span class="code-ln">7</span>&nbsp;&nbsp;<span class="code-kw">fun</span> <span class="code-fn">load</span>() = viewModelScope.<span class="code-fn">launch</span> {</div>
-        <div class="code-line"><span class="code-ln">8</span>&nbsp;&nbsp;&nbsp;&nbsp;_ui.value = repo.<span class="code-fn">fetchSummary</span>()</div>
+        <div class="code-line"><span class="code-ln">8</span>&nbsp;&nbsp;&nbsp;&nbsp;_ui.value = repo.<span class="code-fn">fetch</span>()</div>
         <div class="code-line"><span class="code-ln">9</span>&nbsp;&nbsp;}</div>
         <div class="code-line"><span class="code-ln">10</span>}</div>
       </div>
@@ -971,6 +970,8 @@
         </div>
       </article>
 
+      <!-- TODO: Add Food Junction card under data-tags="websites" once its public demo URL is published. -->
+
     </div>
   </div>
 </section>
@@ -1118,10 +1119,9 @@
         <p>4+ years of Kotlin, Jetpack Compose, and MVVM experience. Available immediately (0 days notice) for remote worldwide or relocation roles.</p>
         <div class="conversion-actions">
           <a href="#contact" class="btn-primary magnetic-btn">Hire Me <span aria-hidden="true">→</span></a>
-          <!-- TODO: Replace data-open-resume button with <a href="assets/Abhishek_Maurya_Android_Resume_AI.pdf" download class="btn-ghost magnetic-btn"> once the approved web-safe resume PDF is supplied. -->
-          <button type="button" class="btn-ghost magnetic-btn" data-open-resume>
+          <a href="assets/Abhishek_Maurya_Android_Resume.pdf" download="Abhishek_Maurya_Android_Resume.pdf" class="btn-ghost magnetic-btn" id="recruiter-resume-btn">
             <span aria-hidden="true">📄</span> Download Resume
-          </button>
+          </a>
         </div>
       </div>
     </div>
@@ -1193,48 +1193,51 @@
 </section>
 
 <!-- ═══════════════════════════════════════════
-     WRITING & UPCOMING TOPICS (Unpublished)
+     TECHNICAL WRITING & LINKEDIN POSTS
      ═══════════════════════════════════════════ -->
 <section id="blog">
   <div class="section-container">
     <div class="section-badge reveal">Writing</div>
-    <h2 class="section-title reveal">Upcoming <em>Technical Notes</em></h2>
-    <p class="section-subtitle reveal">Planned engineering notes from day-to-day Android work. These topics are currently in draft and have not been published yet.</p>
+    <h2 class="section-title reveal">Technical <em>Writing &amp; Posts</em></h2>
+    <p class="section-subtitle reveal">Published Jetpack Compose &amp; Android engineering posts shared on <a href="https://www.linkedin.com/in/theabhimaurya/" target="_blank" rel="noopener noreferrer" class="inline-accent-link">LinkedIn</a>.</p>
 
     <div class="blog-grid">
-      <article class="blog-card reveal">
+      <a class="blog-card blog-card-link reveal" href="https://www.linkedin.com/posts/theabhimaurya_jetpackcompose-jetpackcompose-androiddevelopment-activity-7473339216370880512-FiTX" target="_blank" rel="noopener noreferrer">
         <div class="blog-card-visual">
-          <span class="blog-emoji" aria-hidden="true">🎨</span>
-          <span class="blog-status-pill">Upcoming Topic</span>
+          <span class="blog-emoji" aria-hidden="true">🧱</span>
+          <span class="blog-status-pill blog-status-published">Published · LinkedIn</span>
         </div>
         <div class="blog-card-body">
           <div class="blog-tag">Jetpack Compose</div>
-          <h3 class="blog-title">State Hoisting &amp; Practical Compose Transitions</h3>
-          <p class="blog-excerpt">Planned notes on keeping Compose screens predictable with ViewModel StateFlow and purposeful UI motion.</p>
+          <h3 class="blog-title">State Hoisting in Jetpack Compose</h3>
+          <p class="blog-excerpt">Practical patterns for unidirectional data flow, stateless composables, and clean state ownership in Android UI.</p>
+          <span class="blog-read-more">Read Post on LinkedIn →</span>
         </div>
-      </article>
-      <article class="blog-card reveal">
+      </a>
+      <a class="blog-card blog-card-link reveal" href="https://www.linkedin.com/posts/theabhimaurya_jetpackcompose-jetpackcompose-androiddevelopment-activity-7475767234523758592-TnPK" target="_blank" rel="noopener noreferrer">
         <div class="blog-card-visual">
-          <span class="blog-emoji" aria-hidden="true">🌊</span>
-          <span class="blog-status-pill">Upcoming Topic</span>
+          <span class="blog-emoji" aria-hidden="true">🎨</span>
+          <span class="blog-status-pill blog-status-published">Published · LinkedIn</span>
         </div>
         <div class="blog-card-body">
-          <div class="blog-tag">Coroutines &amp; MVVM</div>
-          <h3 class="blog-title">Resilient API Error Handling with Coroutines &amp; Flow</h3>
-          <p class="blog-excerpt">Planned breakdown of structured concurrency, Retrofit error mapping, and loading/error UI states.</p>
+          <div class="blog-tag">Jetpack Compose</div>
+          <h3 class="blog-title">Animations in Jetpack Compose</h3>
+          <p class="blog-excerpt">Using Compose animation APIs to build smooth, purposeful state transitions and responsive UI feedback.</p>
+          <span class="blog-read-more">Read Post on LinkedIn →</span>
         </div>
-      </article>
-      <article class="blog-card reveal">
+      </a>
+      <a class="blog-card blog-card-link reveal" href="https://www.linkedin.com/posts/theabhimaurya_jetpackcompose-jetpackcompose-androiddevelopment-activity-7475899364972908544-ZOeI" target="_blank" rel="noopener noreferrer">
         <div class="blog-card-visual">
-          <span class="blog-emoji" aria-hidden="true">🚀</span>
-          <span class="blog-status-pill">Upcoming Topic</span>
+          <span class="blog-emoji" aria-hidden="true">📐</span>
+          <span class="blog-status-pill blog-status-published">Published · LinkedIn</span>
         </div>
         <div class="blog-card-body">
-          <div class="blog-tag">Play Console</div>
-          <h3 class="blog-title">Navigating Target SDK &amp; Play Billing Upgrades</h3>
-          <p class="blog-excerpt">Planned checklist covering testing-track alignment, billing library migrations, and release compliance.</p>
+          <div class="blog-tag">Jetpack Compose</div>
+          <h3 class="blog-title">Adaptive Layouts in Jetpack Compose</h3>
+          <p class="blog-excerpt">Designing Compose UIs that adapt cleanly across phones, foldables, and tablet screen sizes.</p>
+          <span class="blog-read-more">Read Post on LinkedIn →</span>
         </div>
-      </article>
+      </a>
     </div>
   </div>
 </section>
@@ -1336,29 +1339,6 @@
       <button type="button" class="modal-close-mini" id="cmd-close-btn" aria-label="Close search">ESC</button>
     </div>
     <div class="cmd-results" id="cmd-results" role="listbox"></div>
-  </div>
-</div>
-
-<!-- RESUME STATUS / REQUEST MODAL (until web-safe PDF is added under assets/) -->
-<div class="cmd-overlay" id="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title" aria-hidden="true">
-  <div class="resume-modal-card">
-    <div class="resume-modal-header">
-      <h2 id="resume-modal-title">Resume PDF — Pending Final Upload</h2>
-      <button type="button" class="modal-close-btn" id="resume-modal-close" aria-label="Close resume dialog">✕</button>
-    </div>
-    <p class="resume-modal-desc">
-      <!-- TODO: Once Abhishek_Maurya_Android_Resume_AI.pdf (web-safe approved version) is added to assets/, wire hero/command-palette download directly to assets/Abhishek_Maurya_Android_Resume_AI.pdf and remove this fallback modal. -->
-      A web-safe downloadable PDF (<code>assets/Abhishek_Maurya_Android_Resume_AI.pdf</code>) is being prepared for public download. In the meantime, you can request my latest resume directly in one click:
-    </p>
-    <div class="resume-modal-summary">
-      <div><strong>Role:</strong> Android Developer (Kotlin, Jetpack Compose, GenAI Integration)</div>
-      <div><strong>Experience:</strong> 4+ Years (CQLsys Technologies, Figgo Innovations, KDS Tech)</div>
-      <div><strong>Availability:</strong> Immediate Joiner (0 Days) · Remote Worldwide / Relocation</div>
-    </div>
-    <div class="resume-modal-actions">
-      <a href="mailto:abhishekmauryaknp@gmail.com?subject=Resume%20Request%20%E2%80%94%20Abhishek%20Maurya&body=Hi%20Abhishek%2C%0A%0APlease%20share%20your%20latest%20Android%20Developer%20resume%20PDF." class="btn-primary">Request via Email →</a>
-      <a href="https://wa.me/918218236887?text=Hi%20Abhishek%2C%20please%20share%20your%20latest%20Android%20Developer%20resume." target="_blank" rel="noopener noreferrer" class="btn-secondary">Request on WhatsApp</a>
-    </div>
   </div>
 </div>
 
