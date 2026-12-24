@@ -18,6 +18,7 @@
   <meta name="keywords" content="Abhishek Maurya, Android Developer, Kotlin, Jetpack Compose, MVVM, Generative AI Integration, Agora SDK, Stripe Connect, Google Play Console, Freelance Android Developer, Static Website Development">
   <meta name="author" content="Abhishek Maurya">
   <meta name="theme-color" content="#050505" id="meta-theme-color">
+  <link rel="icon" href="assets/abhishek.webp" type="image/webp">
   <link rel="canonical" href="https://theabhimaurya.github.io/portfolio/">
 
   <!-- Open Graph / Social -->
@@ -32,29 +33,97 @@
   <meta name="twitter:description" content="Native Android Developer (Kotlin, Jetpack Compose, GenAI Integration) open to full-time roles and freelance Android &amp; static website projects.">
   <meta name="twitter:image" content="https://theabhimaurya.github.io/portfolio/hero_app_screen.jpg">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700&display=swap">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-italic.woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/abhishek.webp">
   <link rel="stylesheet" href="styles.css">
+  <noscript><style>
+    .reveal, .reveal-left, .reveal-right, .reveal-scale, .exp-card, .service-card,
+    .project-card, .skill-pill { opacity: 1 !important; transform: none !important; }
+  </style></noscript>
 </head>
 <body>
 
 <a href="#main-content" class="skip-link">Skip to main content</a>
 
-<!-- LOADING SCREEN (dismissed immediately on DOM ready / reduced motion) -->
-<div id="loader" aria-hidden="true">
-  <div class="loader-android">
-    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <path d="M20 32c0-6.627 5.373-12 12-12s12 5.373 12 12v14a4 4 0 01-4 4H24a4 4 0 01-4-4V32z" fill="#3DDC84"/>
-      <circle cx="27" cy="34" r="2" fill="#050505"/>
-      <circle cx="37" cy="34" r="2" fill="#050505"/>
-      <line x1="22" y1="22" x2="18" y2="16" stroke="#3DDC84" stroke-width="2" stroke-linecap="round"/>
-      <line x1="42" y1="22" x2="46" y2="16" stroke="#3DDC84" stroke-width="2" stroke-linecap="round"/>
-    </svg>
+<!-- The portfolio is available immediately when scripts or motion are disabled. -->
+<dialog id="intro" autofocus aria-label="Abhishek Maurya, Android developer">
+  <div class="intro-scene" aria-hidden="true">
+    <div class="intro-sky"></div>
+    <div class="intro-waves"></div>
+    <div class="intro-brand">AM<span>.</span></div>
+    <div class="intro-name">
+      <div class="intro-letters"><i>A</i><span>b</span><span>h</span><span>i</span><span>s</span><span>h</span><span>e</span><span>k</span><b>.</b></div>
+      <svg class="intro-stroke" viewBox="0 0 520 50" fill="none">
+        <path pathLength="1" d="M4 37Q182 -4 504 10Q413 15 309 39" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="intro-role">Android Developer</div>
+    </div>
+    <div class="intro-progress"></div>
   </div>
-  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
-  <div class="loader-text">Loading Portfolio</div>
-</div>
+  <div class="intro-flight" aria-hidden="true">
+    <div class="intro-photo">
+      <img src="assets/abhishek.webp" alt="" width="800" height="800" fetchpriority="high">
+    </div>
+    <div class="intro-orbit">
+      <svg viewBox="0 0 300 300" fill="none">
+        <circle cx="150" cy="150" r="146" pathLength="1" stroke="currentColor" stroke-width="1"/>
+        <path d="M253 17Q255 45 281 47Q255 49 253 77Q251 49 225 47Q251 45 253 17Z" fill="currentColor"/>
+        <path d="M47 238Q48 252 61 253Q48 254 47 268Q46 254 33 253Q46 252 47 238Z" fill="currentColor"/>
+      </svg>
+    </div>
+  </div>
+  <button type="button" class="intro-skip">Skip intro
+    <svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.4" fill="none" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg>
+  </button>
+</dialog>
+<script>
+  // Start before the first page paint. The native dialog keeps the page inert.
+  (() => {
+    const intro = document.getElementById('intro');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    if (!intro.showModal || motion.matches || location.hash ||
+        performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
+
+    const finish = () => { if (intro.open) intro.close(); };
+    const flight = intro.querySelector('.intro-flight');
+    const skip = intro.querySelector('.intro-skip');
+    const photo = intro.querySelector('img');
+    const timeout = setTimeout(finish, 4500);
+    skip.addEventListener('click', finish);
+    photo.addEventListener('error', finish);
+    motion.addEventListener('change', finish);
+    window.addEventListener('pagehide', finish);
+    window.addEventListener('hashchange', finish);
+    intro.addEventListener('close', () => {
+      clearTimeout(timeout);
+      motion.removeEventListener('change', finish);
+      window.removeEventListener('pagehide', finish);
+      window.removeEventListener('hashchange', finish);
+    }, { once: true });
+
+    intro.addEventListener('animationstart', event => {
+      if (event.animationName !== 'curtainUp' || !intro.open) return;
+      const target = document.querySelector('.hero-avatar img');
+      if (!target || !photo.naturalWidth || window.scrollY > 0) return finish();
+      // Fly to the actual profile picture, including at responsive breakpoints.
+      const from = flight.getBoundingClientRect();
+      const to = target.getBoundingClientRect();
+      const dx = to.x + to.width / 2 - from.x - from.width / 2;
+      const dy = to.y + to.height / 2 - from.y - from.height / 2;
+      const scale = (to.width - 2 * target.clientLeft) / from.width;
+      intro.classList.add('landing');
+      flight.style.setProperty('--home', 'translate(' + dx + 'px,' + dy + 'px) scale(' + scale + ')');
+    });
+    flight.addEventListener('animationend', event => {
+      if (event.animationName === 'flyHome') finish();
+    });
+    if (!photo.complete || photo.naturalWidth) {
+      intro.showModal();
+      intro.focus({ preventScroll: true });
+    }
+  })();
+</script>
 
 <!-- SCROLL PROGRESS -->
 <div id="scroll-progress" aria-hidden="true"></div>
@@ -148,7 +217,7 @@
 
     <div class="hero-intro">
       <div class="hero-avatar" aria-hidden="true">
-        <div class="hero-avatar-inner">A</div>
+        <img src="assets/abhishek.webp" width="800" height="800" alt="">
       </div>
       <div>
         <div class="hero-role-kicker">Android Developer · Kotlin &amp; Jetpack Compose · Generative AI Integration</div>

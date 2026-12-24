@@ -22,17 +22,7 @@
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
   }
 
-  // ── LOADING SCREEN (Fast, non-blocking) ──
-  const loader = document.getElementById('loader');
-  function dismissLoader() {
-    if (!loader || loader.classList.contains('hidden')) return;
-    loader.classList.add('hidden');
-  }
-  if (prefersReducedMotion) {
-    dismissLoader();
-  } else {
-    setTimeout(dismissLoader, 180);
-  }
+  const intro = document.getElementById('intro');
 
   // ── THEME MANAGER ──
   const ThemeManager = {
@@ -41,8 +31,8 @@
       this.metaTheme = document.getElementById('meta-theme-color');
       this.html = document.documentElement;
 
-      const savedTheme = localStorage.getItem('theme');
-      const initialTheme = savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      try { this.savedTheme = localStorage.getItem('theme'); } catch {}
+      const initialTheme = this.savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       this.applyTheme(initialTheme, false);
 
       if (this.toggleBtn) {
@@ -53,7 +43,7 @@
       }
 
       window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-        if (!localStorage.getItem('theme')) {
+        if (!this.savedTheme) {
           this.applyTheme(e.matches ? 'dark' : 'light', !prefersReducedMotion);
         }
       });
@@ -62,7 +52,8 @@
     toggleTheme() {
       const currentTheme = this.html.getAttribute('data-theme') || 'dark';
       const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('theme', newTheme);
+      this.savedTheme = newTheme;
+      try { localStorage.setItem('theme', newTheme); } catch {}
       this.applyTheme(newTheme, !prefersReducedMotion);
     },
 
@@ -225,7 +216,8 @@
     }
 
     initParticles();
-    drawParticles();
+    if (intro?.open) intro.addEventListener('close', drawParticles, { once: true });
+    else drawParticles();
 
     let resizeTimer = null;
     window.addEventListener('resize', () => {
@@ -343,7 +335,9 @@
 
       setTimeout(typeEffect, delay);
     }
-    setTimeout(typeEffect, 2000);
+    const beginTyping = () => setTimeout(typeEffect, 2000);
+    if (intro?.open) intro.addEventListener('close', beginTyping, { once: true });
+    else beginTyping();
   }
 
   // ── SCROLL REVEAL & STAGGERED ENTRANCE ──
@@ -633,6 +627,10 @@
   }
 
   document.addEventListener('keydown', (e) => {
+    if (intro?.open) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') intro.close();
+      else return; // Escape is handled by the native dialog.
+    }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
       if (cmdOverlay && cmdOverlay.classList.contains('open')) {
